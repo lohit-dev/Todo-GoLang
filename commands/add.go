@@ -1,8 +1,12 @@
 package commands
 
+import (
+	"fmt"
+)
+
 func Add(args []string) error {
 	if len(args) == 0 {
-		return ErrNoTaskProvided
+		return fmt.Errorf("no task provided")
 	}
 
 	task := args[0]
