@@ -2,16 +2,24 @@ package commands
 
 import (
 	"fmt"
+	"strings"
+	"todo/core"
 )
 
-func Add(args []string) error {
+func Add(args []string) (core.Task, error) {
 	if len(args) == 0 {
-		return fmt.Errorf("no task provided")
+		return core.Task{}, fmt.Errorf("no task provided")
 	}
 
-	task := args[0]
-	// Here you would add the task to your storage (e.g., a file or database)
-	// For demonstration, we'll just print it out
-	println("Added task:", task)
-	return nil
+	service, err := newService()
+	if err != nil {
+		return core.Task{}, err
+	}
+
+	task, err := service.AddTask(strings.Join(args, " "))
+	if err != nil {
+		return core.Task{}, err
+	}
+
+	return task, nil
 }

@@ -2,16 +2,27 @@ package commands
 
 import (
 	"fmt"
+	"strconv"
 )
 
-func Remove(args []string) error {
-	if len(args) == 0 {
-		return fmt.Errorf("no task provided")
+func Remove(args []string) (int, error) {
+	if len(args) != 1 {
+		return 0, fmt.Errorf("usage: todo remove <id>")
 	}
 
-	task := args[0]
-	// Here you would remove the task from your storage (e.g., a file or database)
-	// For demonstration, we'll just print it out
-	println("Removed task:", task)
-	return nil
+	id, err := strconv.Atoi(args[0])
+	if err != nil {
+		return 0, fmt.Errorf("invalid task id: %w", err)
+	}
+
+	service, err := newService()
+	if err != nil {
+		return 0, err
+	}
+
+	if err := service.RemoveTask(id); err != nil {
+		return 0, err
+	}
+
+	return id, nil
 }

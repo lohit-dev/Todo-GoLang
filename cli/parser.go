@@ -1,32 +1,24 @@
 package cli
 
-import (
-	"fmt"
-	"todo/commands"
-)
+import "fmt"
 
-func Execute(args []string) error {
+type Command struct {
+	Name string
+	Args []string
+}
+
+func Parse(args []string) (Command, error) {
 	if len(args) < 2 {
-		return commands.Help(args)
+		return Command{Name: "help"}, nil
 	}
 
 	cmd := args[1]
-	task := args[2:]
-
 	switch cmd {
-	case "add":
-		return commands.Add(task)
-	case "list":
-		return commands.List(task)
-	case "update":
-		return commands.Update(task)
-	case "remove":
-		return commands.Remove(task)
-	case "version":
-		return commands.Version(args)
-	case "help":
-		return commands.Help(args)
+	case "add", "list", "update", "remove", "version", "help":
+		return Command{Name: cmd, Args: args[2:]}, nil
+	case "complete", "done":
+		return Command{Name: "complete", Args: args[2:]}, nil
 	default:
-		return fmt.Errorf("unknown command: %s", cmd)
+		return Command{}, fmt.Errorf("unknown command: %s", cmd)
 	}
 }
